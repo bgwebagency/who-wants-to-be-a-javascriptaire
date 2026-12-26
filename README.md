@@ -32,6 +32,7 @@ tutorials!
 [Date and Time](#31-date-in-javascript) -
 [Object Oriented JavaScript](#34-object-literals-in-javascript) -
 [Modules](#40-javascript-modules-import-and-export-in-es6) -
+[DOM Events](#45-event-bubbling-and-capturing) -
 [Miscellaneous](#misc-1-javascript-json-level-medium)
 
 ---
@@ -1882,6 +1883,50 @@ the current scope. The option C syntax is more verbose, but it avoids
 collisions.
 
 </p>
+</details>
+
+---
+
+###### 45. Event Bubbling and Capturing
+
+What does the console log, in order, when you click **Save** once?
+
+```html
+<div id="panel">
+	<button id="save">Save</button>
+</div>
+```
+
+```js
+const panel = document.querySelector('#panel')
+const button = document.querySelector('#save')
+
+panel.addEventListener('click', () => console.log('bubble'))
+button.addEventListener('click', () => console.log('button'))
+panel.addEventListener('click', () => console.log('capture'), true)
+```
+
+- A. `bubble`, `button`, `capture`
+- B. `button`, `capture`, `bubble`
+- C. `capture`, `button`, `bubble`
+- D. `capture`, `bubble`, `button`
+
+<details><summary><b>Answer</b></summary>
+
+#### C. `capture`, `button`, `bubble`
+
+The last listener registered on the panel runs first. Passing `true` makes
+it listen during capture, as the click travels down to the button. The
+button's listener runs at the target. The click then bubbles back up to
+the panel, where the default listener runs. In all three listeners,
+`event.target` refers to the button. `event.currentTarget` refers to the
+element whose listener is running.
+
+Try the [runnable example](code/045/index.html) in a browser. What changes
+if the button listener calls `event.stopPropagation()` after logging?
+You'll still see `capture` and `button`, but the click won't bubble back to
+the panel.
+
 </details>
 
 ---
